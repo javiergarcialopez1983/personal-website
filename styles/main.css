@@ -1,10 +1,13 @@
+/* Hallmark · checked: 2026-12-17 · genre: modern-minimal (inferred)
+ * floor: 0 FAIL · fixed: 12 (7b, 10a, 18, 20, 26b, 34, 38iii, 48, 50, 54, 56, 63) · structural: 2 printed (58, 59)
+ * built: the project · redesign: polish · v2.0.0 */
 /* ==========================================================================
    Javier García López — Personal Brand Website Stylesheet
    Tokens strictly aligned with stitch-design (Outfit + Inter + JetBrains Mono)
    ========================================================================== */
 
 :root,
-html.dark {
+html[data-theme='dark'] {
   color-scheme: dark;
   --bg: #121315;
   --bg-deep: #0D0E10;
@@ -21,14 +24,20 @@ html.dark {
   --accent-strong: #14B8A6;
   --accent-tint: rgba(79, 219, 200, 0.1);
   --on-accent: #003731;
+  --mobile-bar-bg: rgba(18, 19, 21, 0.88);
   --backdrop: rgba(13, 14, 16, 0.82);
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.35);
+  --print-bg: #FDFCFD;
+  --print-ink: #111111;
+  --print-ink-muted: #222222;
+  --print-accent: #006B5F;
+  --print-rule: #CCCCCC;
 }
 
-html.light {
+html[data-theme='light'] {
   color-scheme: light;
   --bg: #FAF9FB;
-  --bg-deep: #FFFFFF;
+  --bg-deep: #FDFCFD;
   --surface-low: #F5F3F6;
   --surface: #EFEDF0;
   --surface-high: #E9E7EA;
@@ -41,7 +50,8 @@ html.light {
   --accent: #006B5F;
   --accent-strong: #14B8A6;
   --accent-tint: rgba(0, 107, 95, 0.08);
-  --on-accent: #FFFFFF;
+  --on-accent: #FAFCFC;
+  --mobile-bar-bg: rgba(250, 249, 251, 0.9);
   --backdrop: rgba(27, 28, 30, 0.45);
   --shadow-modal: 0 24px 64px rgba(27, 28, 30, 0.16), 0 4px 16px rgba(27, 28, 30, 0.08);
 }
@@ -74,6 +84,8 @@ html.light {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  scrollbar-color: var(--border) transparent;
   background-color: var(--bg);
   color: var(--text);
   font-size: 16px;
@@ -82,8 +94,10 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background-color: var(--bg);
   color: var(--text);
+  caret-color: var(--accent);
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: 1.68;
@@ -141,7 +155,7 @@ button {
 
 .skip-link {
   position: fixed;
-  top: -100px;
+  top: 16px;
   left: 16px;
   z-index: 100;
   padding: 10px 16px;
@@ -150,11 +164,12 @@ button {
   color: var(--on-accent);
   font-size: var(--text-sm);
   font-weight: 600;
-  transition: top var(--dur-fast) var(--ease-out);
+  transform: translateY(calc(-100% - 32px));
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .skip-link:focus {
-  top: 16px;
+  transform: translateY(0);
 }
 
 .tabular {
@@ -163,6 +178,37 @@ button {
 
 .mono {
   font-family: var(--font-mono);
+}
+
+.meta-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.meta-row > * + * {
+  position: relative;
+  padding-left: 11px;
+}
+
+.meta-row > * + *::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 0.78em;
+  transform: translateY(-50%);
+  background-color: var(--border);
+}
+
+.ext-icon {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  opacity: 0.82;
 }
 
 /* --------------------------------------------------------------------------
@@ -186,13 +232,9 @@ button {
 }
 
 .mobile-bar.is-scrolled {
-  background-color: rgba(18, 19, 21, 0.88);
+  background-color: var(--mobile-bar-bg);
   border-bottom-color: var(--border-subtle);
   backdrop-filter: blur(12px);
-}
-
-html.light .mobile-bar.is-scrolled {
-  background-color: rgba(250, 249, 251, 0.9);
 }
 
 .mobile-brand {
@@ -217,7 +259,7 @@ html.light .mobile-bar.is-scrolled {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 34px;
+  height: 36px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -237,15 +279,19 @@ html.light .mobile-bar.is-scrolled {
   background-color: var(--surface);
 }
 
+.control-btn:active {
+  background-color: var(--surface-high);
+}
+
 .control-icon-btn {
-  width: 34px;
+  width: 36px;
   padding: 0;
 }
 
 .segmented {
   display: inline-flex;
   align-items: center;
-  height: 34px;
+  height: 36px;
   padding: 2px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
@@ -253,18 +299,23 @@ html.light .mobile-bar.is-scrolled {
 }
 
 .segmented-btn {
-  height: 28px;
+  height: 30px;
   padding: 0 10px;
   border-radius: 6px;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-muted);
+  white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease-out),
               color var(--dur-fast) var(--ease-out);
 }
 
 .segmented-btn:hover {
   color: var(--text);
+}
+
+.segmented-btn:active {
+  background-color: var(--surface);
 }
 
 .segmented-btn[aria-pressed='true'] {
@@ -284,13 +335,31 @@ html.light .mobile-bar.is-scrolled {
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease-out),
               transform var(--dur-fast) var(--ease-out);
 }
 
 .primary-btn:hover {
   background-color: var(--accent-strong);
-  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  transform: translateY(1px);
+}
+
+.primary-btn-compact {
+  height: 36px;
+  padding: 0 14px;
+}
+
+button:disabled,
+button[aria-disabled='true'],
+.control-btn:disabled,
+.primary-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .text-action {
@@ -300,11 +369,16 @@ html.light .mobile-bar.is-scrolled {
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--accent);
+  white-space: nowrap;
   transition: color var(--dur-fast) var(--ease-out);
 }
 
 .text-action:hover {
   color: var(--text);
+}
+
+.text-action:active {
+  opacity: 0.8;
 }
 
 /* --------------------------------------------------------------------------
@@ -378,6 +452,9 @@ html.light .portrait-light {
 
 .identity-name {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   font-family: var(--font-display);
   font-size: clamp(2rem, 3.2vw, 2.65rem);
   font-weight: 600;
@@ -404,7 +481,6 @@ html.light .portrait-light {
 
 .identity-location {
   margin: 0;
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-subtle);
 }
@@ -433,6 +509,9 @@ html.light .portrait-light {
 
 .section-heading {
   margin: 0 0 20px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   font-family: var(--font-display);
   font-size: var(--text-h2);
   font-weight: 600;
@@ -444,6 +523,7 @@ html.light .portrait-light {
 .prose {
   margin: 0 0 18px;
   max-width: 64ch;
+  text-wrap: pretty;
   color: var(--text-muted);
   font-size: var(--text-body);
   line-height: 1.68;
@@ -513,41 +593,42 @@ html.light .portrait-light {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--surface-low);
-  transition: opacity var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out),
+  transition: border-color var(--dur-fast) var(--ease-out),
               background-color var(--dur-fast) var(--ease-out);
 }
 
 @media (hover: hover) {
-  .bento-grid:hover .bento-card:not(:hover) {
-    opacity: 0.62;
-  }
   .bento-card:hover {
     border-color: var(--accent);
     background-color: var(--surface);
-    transform: translateY(-2px);
   }
 }
 
-.bento-meta {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--text-subtle);
+.bento-card:active {
+  background-color: var(--surface-high);
 }
 
 .bento-title {
-  margin: 10px 0 8px;
+  margin: 0 0 6px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   font-family: var(--font-display);
   font-size: 1.1875rem;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.015em;
   color: var(--text);
+}
+
+.bento-context {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 12px;
+  font-size: var(--text-sm);
+  color: var(--text-subtle);
 }
 
 .bento-summary {
@@ -564,9 +645,12 @@ html.light .portrait-light {
   gap: 12px;
   padding-top: 14px;
   border-top: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-subtle);
+}
+
+.bento-stack {
+  font-family: var(--font-mono);
 }
 
 .bento-inspect {
@@ -665,19 +749,24 @@ html.light .portrait-light {
 
 .blueprint-tab {
   flex: 1 1 auto;
-  min-height: 36px;
+  min-height: 40px;
   padding: 6px 12px;
   border-radius: 6px;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--text-muted);
   text-align: center;
+  white-space: nowrap;
   transition: background-color var(--dur-fast) var(--ease-out),
               color var(--dur-fast) var(--ease-out);
 }
 
 .blueprint-tab:hover {
   color: var(--text);
+}
+
+.blueprint-tab:active {
+  background-color: var(--surface);
 }
 
 .blueprint-tab[aria-selected='true'] {
@@ -739,6 +828,11 @@ html.light .portrait-light {
   animation: signalFlow 2.4s linear infinite;
 }
 
+.blueprint-svg:hover .svg-flow-line,
+.blueprint-svg:focus-within .svg-flow-line {
+  animation-play-state: paused;
+}
+
 @keyframes signalFlow {
   to {
     stroke-dashoffset: -20;
@@ -762,8 +856,8 @@ html.light .portrait-light {
 
 .blueprint-detail-role {
   margin: 0 0 12px;
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
+  font-weight: 500;
   color: var(--accent);
 }
 
@@ -799,19 +893,22 @@ html.light .portrait-light {
   background-color: var(--surface-low);
 }
 
-.patent-role {
-  margin: 0 0 6px;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--accent);
-}
-
 .patent-title {
-  margin: 0 0 10px;
+  margin: 0 0 4px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   font-family: var(--font-display);
   font-size: 1.1875rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.patent-role {
+  margin: 0 0 12px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .patent-desc {
@@ -838,6 +935,9 @@ html.light .portrait-light {
 }
 
 .patent-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--accent);
   transition: color var(--dur-fast) var(--ease-out);
 }
@@ -873,7 +973,7 @@ html.light .portrait-light {
 }
 
 .timeline-role {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   font-family: var(--font-display);
   font-size: 1.0625rem;
   font-weight: 600;
@@ -881,6 +981,8 @@ html.light .portrait-light {
 }
 
 .timeline-org {
+  margin: 0 0 8px;
+  font-size: var(--text-sm);
   color: var(--accent);
   font-weight: 500;
 }
@@ -905,8 +1007,8 @@ html.light .portrait-light {
 
 .credential-label {
   margin: 0 0 4px;
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
+  font-weight: 500;
   color: var(--text-subtle);
 }
 
@@ -939,7 +1041,6 @@ html.light .portrait-light {
 }
 
 .endorsement-source {
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-subtle);
 }
@@ -961,28 +1062,33 @@ html.light .portrait-light {
   border: 1px solid var(--border);
   background-color: var(--surface-low);
   transition: border-color var(--dur-fast) var(--ease-out),
-              background-color var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
+              background-color var(--dur-fast) var(--ease-out);
 }
 
 .note-card:hover {
   border-color: var(--accent);
   background-color: var(--surface);
-  transform: translateY(-2px);
 }
 
-.note-meta {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--text-subtle);
+.note-card:active {
+  background-color: var(--surface-high);
 }
 
 .note-title {
-  margin: 8px 0 8px;
+  margin: 0 0 4px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   font-family: var(--font-display);
   font-size: 1.1875rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.note-byline {
+  margin: 0 0 10px;
+  font-size: var(--text-sm);
+  color: var(--text-subtle);
 }
 
 .note-excerpt {
@@ -993,6 +1099,9 @@ html.light .portrait-light {
 }
 
 .note-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--accent);
@@ -1015,9 +1124,27 @@ html.light .portrait-light {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px 24px;
+  gap: 16px 24px;
   font-size: var(--text-sm);
   color: var(--text-subtle);
+}
+
+@media (max-width: 719px) {
+  .site-footer {
+    flex-direction: column;
+  }
+  .site-footer .meta-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .site-footer .meta-row > * + * {
+    padding-left: 0;
+  }
+  .site-footer .meta-row > * + *::before {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1044,10 +1171,12 @@ html.light .portrait-light {
 }
 
 .modal-panel {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 760px;
   max-height: 86vh;
-  overflow-y: auto;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background-color: var(--surface-low);
@@ -1065,9 +1194,7 @@ html.light .portrait-light {
 }
 
 .modal-header {
-  position: sticky;
-  top: 0;
-  z-index: 2;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1079,6 +1206,9 @@ html.light .portrait-light {
 
 .modal-title {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
@@ -1087,6 +1217,13 @@ html.light .portrait-light {
 
 .modal-body {
   padding: 24px;
+  overflow-y: auto;
+}
+
+.case-modal-client {
+  margin: 0 0 18px;
+  font-size: var(--text-sm);
+  color: var(--text-subtle);
 }
 
 .case-detail-grid {
@@ -1097,9 +1234,8 @@ html.light .portrait-light {
 
 .case-detail-block h3 {
   margin: 0 0 6px;
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--accent);
 }
 
@@ -1162,17 +1298,23 @@ html.light .portrait-light {
 }
 
 .cmd-item-group {
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-subtle);
+}
+
+.cmd-empty {
+  padding: 14px;
+  color: var(--text-subtle);
+  font-size: var(--text-sm);
 }
 
 .cmd-footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 12px;
   padding: 10px 20px;
   border-top: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-subtle);
 }
@@ -1182,6 +1324,17 @@ html.light .portrait-light {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.cv-header-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text);
+}
+
+.cv-header-sub {
+  margin: 4px 0 0;
 }
 
 .cv-sheet h3 {
@@ -1214,12 +1367,12 @@ html.light .portrait-light {
   transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
 }
 
-.reveal.is-pending {
+html.js .reveal.is-pending {
   opacity: 0;
   transform: translateY(10px);
 }
 
-.reveal.is-visible {
+html.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1257,10 +1410,10 @@ html.light .portrait-light {
 
   .identity-rail {
     position: sticky;
-    top: 0;
-    height: 100dvh;
+    top: 8px;
+    height: calc(100dvh - 8px);
     justify-content: space-between;
-    padding: 8px 0 22px;
+    padding: 0 0 22px;
     gap: 10px;
   }
 
@@ -1290,10 +1443,12 @@ html.light .portrait-light {
   }
 
   .rail-line {
-    width: 18px;
+    width: 38px;
     height: 1px;
     background-color: var(--border);
-    transition: width var(--dur-fast) var(--ease-out),
+    transform-origin: left center;
+    transform: scaleX(0.47);
+    transition: transform var(--dur-fast) var(--ease-out),
                 background-color var(--dur-fast) var(--ease-out);
   }
 
@@ -1303,7 +1458,7 @@ html.light .portrait-light {
   }
 
   .rail-link.is-active .rail-line {
-    width: 38px;
+    transform: scaleX(1);
     background-color: var(--accent);
   }
 
@@ -1335,7 +1490,7 @@ html.light .portrait-light {
   .svg-flow-line {
     animation: none;
   }
-  .reveal.is-pending {
+  html.js .reveal.is-pending {
     opacity: 1;
     transform: none;
   }
@@ -1352,8 +1507,8 @@ html.light .portrait-light {
    -------------------------------------------------------------------------- */
 @media print {
   body {
-    background: #ffffff !important;
-    color: #111111 !important;
+    background: var(--print-bg) !important;
+    color: var(--print-ink) !important;
     font-size: 10.5pt;
     line-height: 1.45;
   }
@@ -1383,11 +1538,11 @@ html.light .portrait-light {
     padding: 0 !important;
   }
   .cv-sheet h3 {
-    color: #006B5F !important;
-    border-bottom-color: #cccccc !important;
+    color: var(--print-accent) !important;
+    border-bottom-color: var(--print-rule) !important;
   }
   .cv-sheet p,
   .cv-sheet li {
-    color: #222222 !important;
+    color: var(--print-ink-muted) !important;
   }
 }

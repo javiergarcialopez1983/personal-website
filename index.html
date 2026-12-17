@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,8 +28,10 @@
         var savedTheme = localStorage.getItem('jgl_theme');
         var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
         var root = document.documentElement;
+        root.classList.add('js');
         root.classList.remove('dark', 'light');
         root.classList.add(theme);
+        root.setAttribute('data-theme', theme);
         var savedLang = localStorage.getItem('jgl_lang');
         if (savedLang === 'es' || savedLang === 'en') {
           root.setAttribute('lang', savedLang);
@@ -122,7 +124,11 @@
           <h1 class="identity-name">Javier García López</h1>
           <p class="identity-role" data-i18n="railRole">Principal Telco OSS Solution Architect</p>
           <p class="identity-thesis" data-i18n="railThesis">Autonomous networks depend on deterministic engineering in production. AI reasons; validated controllers act.</p>
-          <p class="identity-location" data-i18n="railLocation">HCLTech · Madrid, Spain · 11 Countries</p>
+          <p class="identity-location meta-row">
+            <span>HCLTech</span>
+            <span data-i18n="railCity">Madrid, Spain</span>
+            <span data-i18n="railReach">11 Countries</span>
+          </p>
         </div>
       </div>
 
@@ -231,68 +237,68 @@
         <div class="bento-grid">
           <button type="button" class="bento-card bento-card-wide" data-case-id="ftth">
             <div>
-              <div class="bento-meta">
+              <h3 class="bento-title" data-i18n="caseFtthTitle">Multi-vendor FTTH operations controller</h3>
+              <div class="bento-context">
                 <span data-i18n="caseFtthClient">Tier-1 Spanish Telecom Operator</span>
                 <span class="tabular" data-i18n="caseFtthDate">2024-2026</span>
               </div>
-              <h3 class="bento-title" data-i18n="caseFtthTitle">Multi-vendor FTTH operations controller</h3>
               <p class="bento-summary" data-i18n="caseFtthSummary">
                 Architected from inception as a unified operational engine for multi-vendor OLT access. Converts high-risk manual field and network changes into repeatable, auditable execution, later designated as the deterministic execution layer for fixed-access autonomous operations.
               </p>
             </div>
             <div class="bento-footer">
-              <span>HCLTech Service Orchestrator · FTTH/GPON · Multi-vendor OLT</span>
+              <span class="bento-stack">HCLTech Service Orchestrator, FTTH/GPON, Multi-vendor OLT</span>
               <span class="bento-inspect" data-i18n="inspectCase">Inspect blueprint</span>
             </div>
           </button>
 
           <button type="button" class="bento-card" data-case-id="b2b">
             <div>
-              <div class="bento-meta">
+              <h3 class="bento-title" data-i18n="caseB2bTitle">B2B internet orchestration and closed-loop diagnostics</h3>
+              <div class="bento-context">
                 <span data-i18n="caseB2bClient">Tier-1 Brazilian Telecom Operator</span>
                 <span class="tabular" data-i18n="caseB2bDate">2023-2026</span>
               </div>
-              <h3 class="bento-title" data-i18n="caseB2bTitle">B2B internet orchestration and closed-loop diagnostics</h3>
               <p class="bento-summary" data-i18n="caseB2bSummary">
                 Reversed a complex delivery situation and stabilized B2B internet orchestration in production across a 9-person Spain/India team, adding service qualification and automated diagnostics.
               </p>
             </div>
             <div class="bento-footer">
-              <span>TMF641 · TMF645 · TMF638 · TMF653</span>
+              <span class="bento-stack">TMF641, TMF645, TMF638, TMF653</span>
               <span class="bento-inspect" data-i18n="inspectCase">Inspect blueprint</span>
             </div>
           </button>
 
           <button type="button" class="bento-card" data-case-id="fiber">
             <div>
-              <div class="bento-meta">
+              <h3 class="bento-title" data-i18n="caseFiberTitle">Fiber network change and impact calculation</h3>
+              <div class="bento-context">
                 <span data-i18n="caseFiberClient">Tier-1 Swiss Telecom Operator</span>
                 <span data-i18n="caseFiberDate">SAFe Delivery</span>
               </div>
-              <h3 class="bento-title" data-i18n="caseFiberTitle">Fiber network change and impact calculation</h3>
               <p class="bento-summary" data-i18n="caseFiberSummary">
                 Solution architecture and development leadership for a 5-person SAFe team delivering pre-intervention impact calculation across access fiber networks with formal client endorsement.
               </p>
             </div>
             <div class="bento-footer">
-              <span>HCLTech Service Orchestrator · Impact Analysis</span>
+              <span class="bento-stack">HCLTech Service Orchestrator, Impact Analysis</span>
               <span class="bento-inspect" data-i18n="inspectCase">Inspect blueprint</span>
             </div>
           </button>
 
           <button type="button" class="bento-card bento-card-wide" data-case-id="mobile">
             <div>
-              <div class="bento-meta">
+              <h3 class="bento-title" data-i18n="caseMobileTitle">Mobile voice core service activation orchestration</h3>
+              <div class="bento-context">
                 <span data-i18n="caseMobileClient">Tier-1 Portuguese Mobile Operator</span>
                 <span data-i18n="caseMobileDate">Current Engagement</span>
               </div>
-              <h3 class="bento-title" data-i18n="caseMobileTitle">Mobile voice core service activation orchestration</h3>
               <p class="bento-summary" data-i18n="caseMobileSummary">
                 End-to-end platform architecture and technical leadership on HCLTech Order Orchestrator to provision mobile voice services (consumer and enterprise) into the mobile voice core (IMS/ENUM profiles, lifecycle operations, and deterministic error handling).
               </p>
             </div>
             <div class="bento-footer">
-              <span>HCLTech Order Orchestrator · IMS · ENUM</span>
+              <span class="bento-stack">HCLTech Order Orchestrator, IMS, ENUM</span>
               <span class="bento-inspect" data-i18n="inspectCase">Inspect blueprint</span>
             </div>
           </button>
@@ -356,28 +362,28 @@
               <g class="svg-layer-group is-active" data-layer="cognitive" tabindex="0" role="button" aria-label="Cognitive and Intent Layer">
                 <rect x="20" y="14" width="420" height="60" rx="10" class="svg-layer-box" />
                 <text x="40" y="40" class="svg-layer-title" data-i18n-svg="svgL1Title">Cognitive &amp; Intent Layer (Reasoning)</text>
-                <text x="40" y="59" class="svg-layer-sub" data-i18n-svg="svgL1Sub">Goal correlation · Diagnostics · HITL boundaries</text>
+                <text x="40" y="59" class="svg-layer-sub" data-i18n-svg="svgL1Sub">Goal correlation, Diagnostics, HITL boundaries</text>
               </g>
 
               <!-- Layer 2 -->
               <g class="svg-layer-group" data-layer="orchestration" tabindex="0" role="button" aria-label="Standardized OSS Orchestration Layer">
                 <rect x="20" y="104" width="420" height="60" rx="10" class="svg-layer-box" />
                 <text x="40" y="130" class="svg-layer-title" data-i18n-svg="svgL2Title">Standardized OSS Orchestration</text>
-                <text x="40" y="149" class="svg-layer-sub" data-i18n-svg="svgL2Sub">TMF641 / 645 / 653 · ETSI NFV MANO · Inventory</text>
+                <text x="40" y="149" class="svg-layer-sub" data-i18n-svg="svgL2Sub">TMF641 / 645 / 653, ETSI NFV MANO, Inventory</text>
               </g>
 
               <!-- Layer 3 -->
               <g class="svg-layer-group" data-layer="deterministic" tabindex="0" role="button" aria-label="Deterministic Execution Controllers">
                 <rect x="20" y="194" width="420" height="60" rx="10" class="svg-layer-box" />
                 <text x="40" y="220" class="svg-layer-title" data-i18n-svg="svgL3Title">Deterministic Execution Controllers</text>
-                <text x="40" y="239" class="svg-layer-sub" data-i18n-svg="svgL3Sub">Impact validation · Audit trail · Safe rollback</text>
+                <text x="40" y="239" class="svg-layer-sub" data-i18n-svg="svgL3Sub">Impact validation, Audit trail, Safe rollback</text>
               </g>
 
               <!-- Layer 4 -->
               <g class="svg-layer-group" data-layer="network" tabindex="0" role="button" aria-label="Multi-Vendor Network Infrastructure">
                 <rect x="20" y="284" width="420" height="60" rx="10" class="svg-layer-box" />
                 <text x="40" y="310" class="svg-layer-title" data-i18n-svg="svgL4Title">Multi-Vendor Network Infrastructure</text>
-                <text x="40" y="329" class="svg-layer-sub" data-i18n-svg="svgL4Sub">FTTH/GPON OLTs · Mobile Voice Core · NFVI</text>
+                <text x="40" y="329" class="svg-layer-sub" data-i18n-svg="svgL4Sub">FTTH/GPON OLTs, Mobile Voice Core, NFVI</text>
               </g>
             </svg>
 
@@ -404,24 +410,24 @@
 
         <div class="patent-list">
           <article class="patent-card">
-            <p class="patent-role" data-i18n="patentRole">Co-inventor · Granted US Patent Family · Origin: HPE</p>
             <h3 class="patent-title">Allocating resources for network function virtualization</h3>
+            <p class="patent-role" data-i18n="patentRole">Co-inventor, Granted US Patent Family (Origin: HPE)</p>
             <p class="patent-desc" data-i18n="patent1Desc">
               Matches virtual network function demands with physical resource pools using configurable affinity, anti-affinity, labeling, and disaster-recovery rules beyond static IT schedulers.
             </p>
             <p class="patent-meta" data-i18n="patent1Meta">
-              Co-inventors: Ignacio Aldama, Rubén Sevilla Girón, Javier García López · International filing PCT/EP2016/051266
+              Co-inventors: Ignacio Aldama, Rubén Sevilla Girón, Javier García López. International filing PCT/EP2016/051266.
             </p>
             <div class="patent-links">
-              <a href="https://patents.google.com/patent/US11650848B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 11,650,848 B2 (2023) ↗</a>
-              <a href="https://patents.google.com/patent/US11915051B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 11,915,051 B2 (2024) ↗</a>
-              <a href="https://patents.google.com/patent/US12190154B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 12,190,154 B2 (2025) ↗</a>
+              <a href="https://patents.google.com/patent/US11650848B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 11,650,848 B2 (2023)<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+              <a href="https://patents.google.com/patent/US11915051B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 11,915,051 B2 (2024)<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+              <a href="https://patents.google.com/patent/US12190154B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 12,190,154 B2 (2025)<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
             </div>
           </article>
 
           <article class="patent-card">
-            <p class="patent-role" data-i18n="patent2Role">Co-inventor · Granted US &amp; EP Patent Family · Origin: HPE</p>
             <h3 class="patent-title">Virtual network functions allocation in a datacenter</h3>
+            <p class="patent-role" data-i18n="patent2Role">Co-inventor, Granted US &amp; EP Patent Family (Origin: HPE)</p>
             <p class="patent-desc" data-i18n="patent2Desc">
               Optimizes VNF placement across telco datacenters by computing an extinction factor derived from live datacenter state and VNF catalog constraints.
             </p>
@@ -429,9 +435,9 @@
               Co-inventors: Mario Garrido Gálvez, Ignacio Aldama Pérez, José María Álvarez Fernández, David Severiano Herbada, Jorge Menéndez López, Javier García López, Rubén Sevilla Girón
             </p>
             <div class="patent-links">
-              <a href="https://patents.google.com/patent/US10768963B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 10,768,963 B2 (2020) ↗</a>
-              <a href="https://patents.google.com/patent/EP3438826B1/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">EP 3 438 826 B1 (2022) ↗</a>
-              <a href="https://patents.google.com/patent/US11669358B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 11,669,358 B2 (2023) ↗</a>
+              <a href="https://patents.google.com/patent/US10768963B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 10,768,963 B2 (2020)<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+              <a href="https://patents.google.com/patent/EP3438826B1/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">EP 3 438 826 B1 (2022)<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+              <a href="https://patents.google.com/patent/US11669358B2/en" target="_blank" rel="noopener noreferrer" class="patent-link tabular">US 11,669,358 B2 (2023)<svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
             </div>
           </article>
         </div>
@@ -448,42 +454,48 @@
           <li class="timeline-item">
             <span class="timeline-period tabular" data-i18n="t1Period">08/2026 to present</span>
             <div>
-              <h3 class="timeline-role"><span data-i18n="t1Role">Group Technical Specialist (Principal Solution Architect)</span> · <span class="timeline-org">HCLTech</span></h3>
+              <h3 class="timeline-role" data-i18n="t1Role">Group Technical Specialist (Principal Solution Architect)</h3>
+              <p class="timeline-org">HCLTech</p>
               <p class="timeline-desc" data-i18n="t1Desc">End-to-end delivery architecture on HCLTech Service Orchestrator and Order Orchestrator, mobile core voice activation, strategic presales estimations, technical training, and AI-assisted engineering workflows (GitHub Copilot, skills, MCP).</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-period tabular">05/2018 to 08/2026</span>
             <div>
-              <h3 class="timeline-role"><span data-i18n="t2Role">Telco Orchestration Solution Architect</span> · <span class="timeline-org">Hewlett Packard Enterprise</span></h3>
+              <h3 class="timeline-role" data-i18n="t2Role">Telco Orchestration Solution Architect</h3>
+              <p class="timeline-org">Hewlett Packard Enterprise</p>
               <p class="timeline-desc" data-i18n="t2Desc">Service, resource, and edge orchestration across Tier-1 operators in Spain, Brazil, Switzerland, and Portugal, alongside international PoCs and engineering enablement in North America, LatAm, Europe, and APAC.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-period tabular">05/2015 to 05/2018</span>
             <div>
-              <h3 class="timeline-role"><span data-i18n="t3Role">NFV Director Solution Architect &amp; Technical Lead</span> · <span class="timeline-org">Hewlett Packard Enterprise</span></h3>
+              <h3 class="timeline-role" data-i18n="t3Role">NFV Director Solution Architect &amp; Technical Lead</h3>
+              <p class="timeline-org">Hewlett Packard Enterprise</p>
               <p class="timeline-desc" data-i18n="t3Desc">ETSI NFV MANO orchestration architecture, direct leadership of a multi-country development team partnering with a Swedish telecom equipment vendor, international agile delivery, and co-invention of two NFV patent families.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-period tabular">04/2014 to 05/2015</span>
             <div>
-              <h3 class="timeline-role"><span data-i18n="t4Role">POC Manager, NFV Director</span> · <span class="timeline-org">Hewlett Packard Enterprise</span></h3>
+              <h3 class="timeline-role" data-i18n="t4Role">POC Manager, NFV Director</h3>
+              <p class="timeline-org">Hewlett Packard Enterprise</p>
               <p class="timeline-desc" data-i18n="t4Desc">Global Tier-1 operator PoCs covering VNF design, onboarding, VNFM integration, and live technical defense.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-period tabular">01/2012 to 04/2014</span>
             <div>
-              <h3 class="timeline-role"><span data-i18n="t5Role">Project Manager, OSS Fulfillment</span> · <span class="timeline-org">HP</span></h3>
+              <h3 class="timeline-role" data-i18n="t5Role">Project Manager, OSS Fulfillment</h3>
+              <p class="timeline-org">HP</p>
               <p class="timeline-desc" data-i18n="t5Desc">Full project lifecycle, financials, client governance, and team delivery; contributed to securing a managed service that entered a Tier-1 Spanish operator select integrator group.</p>
             </div>
           </li>
           <li class="timeline-item">
             <span class="timeline-period tabular">09/2006 to 12/2011</span>
             <div>
-              <h3 class="timeline-role"><span data-i18n="t6Role">Senior &amp; Technical Consultant, OSS</span> · <span class="timeline-org">HP</span></h3>
+              <h3 class="timeline-role" data-i18n="t6Role">Senior &amp; Technical Consultant, OSS</h3>
+              <p class="timeline-org">HP</p>
               <p class="timeline-desc" data-i18n="t6Desc">Functional analysis, solution design, and production delivery for telecom provisioning and fulfillment platforms.</p>
             </div>
           </li>
@@ -492,11 +504,11 @@
         <div class="credentials-row">
           <div>
             <p class="credential-label" data-i18n="eduLabel">Education</p>
-            <p class="credential-value" data-i18n="eduValue">M.Sc. Computer Engineering (Ingeniería Superior en Informática), Universidad de León (2001-2006) · Exchange at University of Gothenburg, Sweden (2004-2005)</p>
+            <p class="credential-value" data-i18n="eduValue">M.Sc. Computer Engineering (Ingeniería Superior en Informática), Universidad de León (2001-2006). Exchange at University of Gothenburg, Sweden (2004-2005).</p>
           </div>
           <div>
             <p class="credential-label" data-i18n="langLabel">Languages</p>
-            <p class="credential-value" data-i18n="langValue">Spanish (Native) · English (Full Professional Proficiency)</p>
+            <p class="credential-value" data-i18n="langValue">Spanish (Native), English (Full Professional Proficiency)</p>
           </div>
         </div>
 
@@ -505,13 +517,13 @@
             <blockquote class="endorsement-quote" data-i18n="quote1">
               Recognized for end-to-end NFV MANO architecture, cross-domain mastery bridging telecom networks and IT, and direct leadership of a multi-country engineering team during an 18-month carrier-grade collaboration.
             </blockquote>
-            <figcaption class="endorsement-source" data-i18n="quote1Source">Section Manager · Swedish Telecom Equipment Vendor (2018)</figcaption>
+            <figcaption class="endorsement-source" data-i18n="quote1Source">Section Manager, Swedish Telecom Equipment Vendor (2018)</figcaption>
           </figure>
           <figure class="endorsement-card">
             <blockquote class="endorsement-quote" data-i18n="quote2">
               Commended for solution architecture, joint design leadership, and collaborative delivery under SAFe across fiber network orchestration and impact analysis releases in production.
             </blockquote>
-            <figcaption class="endorsement-source" data-i18n="quote2Source">Enterprise Architect &amp; Product Owner · Tier-1 Swiss Telecom Operator (2022)</figcaption>
+            <figcaption class="endorsement-source" data-i18n="quote2Source">Enterprise Architect &amp; Product Owner, Tier-1 Swiss Telecom Operator (2022)</figcaption>
           </figure>
         </div>
       </section>
@@ -525,21 +537,21 @@
 
         <div class="notes-list">
           <a href="https://lnkd.in/p/g7xX6vNB" target="_blank" rel="noopener noreferrer" class="note-card">
-            <p class="note-meta tabular" data-i18n="note1Meta">December 2026 · LinkedIn Note #002</p>
             <h3 class="note-title" data-i18n="note1Title">Agentic AI and multi-vendor Tier-1 networks</h3>
+            <p class="note-byline tabular"><time datetime="2026-12" data-i18n="note1Meta">December 2026, LinkedIn Note #002</time></p>
             <p class="note-excerpt" data-i18n="note1Excerpt">
               Reflecting on the 50/50 TelecomTV debate split: autonomy in multi-vendor environments starts with normalized inventories, TM Forum Open APIs, and deterministic orchestration boundaries with safe rollback.
             </p>
-            <span class="note-read" data-i18n="readOnLinkedin">Read on LinkedIn ↗</span>
+            <span class="note-read"><span data-i18n="readOnLinkedin">Read on LinkedIn</span><svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
           </a>
 
           <a href="https://lnkd.in/p/eYgAg2V5" target="_blank" rel="noopener noreferrer" class="note-card">
-            <p class="note-meta tabular" data-i18n="note2Meta">December 2026 · LinkedIn Note #001</p>
             <h3 class="note-title" data-i18n="note2Title">Why OSS/BSS audit trails matter before autonomy</h3>
+            <p class="note-byline tabular"><time datetime="2026-12" data-i18n="note2Meta">December 2026, LinkedIn Note #001</time></p>
             <p class="note-excerpt" data-i18n="note2Excerpt">
               Autonomous networks are not solely an AI challenge; they are an OSS/BSS architecture challenge requiring operational context, accessible capabilities, and accountable execution traces.
             </p>
-            <span class="note-read" data-i18n="readOnLinkedin">Read on LinkedIn ↗</span>
+            <span class="note-read"><span data-i18n="readOnLinkedin">Read on LinkedIn</span><svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
           </a>
         </div>
       </section>
@@ -552,7 +564,7 @@
             If you lead Telco OSS engineering, network automation, or Autonomous Networks architecture, I welcome technical exchanges on deterministic orchestration, multi-vendor delivery, and Principal Architect initiatives.
           </p>
           <div class="section-cta-row">
-            <a href="https://www.linkedin.com/in/javier-garc%C3%ADa-l%C3%B3pez-58862624/" target="_blank" rel="noopener noreferrer" class="primary-btn" data-i18n="contactCta">Connect on LinkedIn ↗</a>
+            <a href="https://www.linkedin.com/in/javier-garc%C3%ADa-l%C3%B3pez-58862624/" target="_blank" rel="noopener noreferrer" class="primary-btn"><span data-i18n="contactCta">Connect on LinkedIn</span><svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
             <a href="mailto:javier.garcia.lopez@gmail.com" class="text-action mono">javier.garcia.lopez@gmail.com</a>
             <button type="button" class="text-action" id="contact-cv-btn" data-i18n="contactCv">Print / Save Executive CV</button>
             <button type="button" class="text-action" data-cmd-open data-i18n="contactCmd">Open Command Palette (⌘K)</button>
@@ -560,8 +572,16 @@
         </div>
 
         <footer class="site-footer">
-          <span>Javier García López · Madrid, Spain · <a href="mailto:javier.garcia.lopez@gmail.com">javier.garcia.lopez@gmail.com</a></span>
-          <span data-i18n="footerNote">Static architecture · Zero external trackers · Strict client anonymization</span>
+          <div class="meta-row">
+            <span>Javier García López</span>
+            <span data-i18n="railCity">Madrid, Spain</span>
+            <a href="mailto:javier.garcia.lopez@gmail.com">javier.garcia.lopez@gmail.com</a>
+          </div>
+          <div class="meta-row">
+            <span data-i18n="footerNote1">Static architecture</span>
+            <span data-i18n="footerNote2">Zero external trackers</span>
+            <span data-i18n="footerNote3">Strict client anonymization</span>
+          </div>
         </footer>
       </section>
     </main>
@@ -573,12 +593,15 @@
       <div class="cmd-search-row">
         <span class="mono" aria-hidden="true">&gt;_</span>
         <label for="cmdk-input" id="cmdk-title" class="sr-only" data-i18n="cmdLabel">Command palette search</label>
-        <input id="cmdk-input" type="text" class="cmd-input" autocomplete="off" spellcheck="false" placeholder="Jump to section, inspect case study, switch theme...">
+        <input id="cmdk-input" type="text" class="cmd-input" autocomplete="off" spellcheck="false" placeholder="Jump to section, inspect case study, switch theme…">
         <button type="button" class="control-btn" data-modal-close aria-label="Close">Esc</button>
       </div>
       <ul class="cmd-results" id="cmdk-results" role="listbox"></ul>
       <div class="cmd-footer">
-        <span data-i18n="cmdHintNav">↑↓ Navigate · Enter Select</span>
+        <span class="meta-row">
+          <span data-i18n="cmdHintNav">↑↓ Navigate</span>
+          <span data-i18n="cmdHintSelect">Enter Select</span>
+        </span>
         <span data-i18n="cmdHintClose">Esc Close</span>
       </div>
     </div>
@@ -601,7 +624,7 @@
       <div class="modal-header no-print">
         <h2 class="modal-title" id="cv-modal-title" data-i18n="cvModalTitle">Executive CV (ATS-Ready)</h2>
         <div class="mobile-actions">
-          <button type="button" class="primary-btn" id="print-cv-btn" style="height:34px;padding:0 14px;" data-i18n="printCvBtn">Print / Save PDF</button>
+          <button type="button" class="primary-btn primary-btn-compact" id="print-cv-btn" data-i18n="printCvBtn">Print / Save PDF</button>
           <button type="button" class="control-btn" data-modal-close aria-label="Close modal" data-i18n="closeBtn">Close</button>
         </div>
       </div>

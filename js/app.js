@@ -6,7 +6,7 @@ const CASE_STUDIES = {
   ftth: {
     en: {
       title: 'Multi-vendor FTTH operations controller',
-      client: 'Tier-1 Spanish Telecom Operator · 2024-2026',
+      client: 'Tier-1 Spanish Telecom Operator, 2024-2026',
       context:
         'Critical access-layer FTTH/GPON operations across multi-vendor OLTs relied on manual field and network procedures, creating rigid maintenance windows and operational error risk.',
       architecture:
@@ -18,7 +18,7 @@ const CASE_STUDIES = {
     },
     es: {
       title: 'Controlador de operaciones FTTH multifabricante',
-      client: 'Operador tier-1 español · 2024-2026',
+      client: 'Operador tier-1 español, 2024-2026',
       context:
         'Las operaciones críticas de la capa de acceso FTTH/GPON sobre OLTs multifabricante dependían de procedimientos manuales con ventanas rígidas y riesgo de error operativo en servicio activo.',
       architecture:
@@ -32,7 +32,7 @@ const CASE_STUDIES = {
   b2b: {
     en: {
       title: 'B2B internet orchestration and closed-loop diagnostics',
-      client: 'Tier-1 Brazilian Telecom Operator · 2023-2026',
+      client: 'Tier-1 Brazilian Telecom Operator, 2023-2026',
       context:
         'Entered a complex live B2B internet service orchestration program requiring production stabilization, platform evolution, and improved delivery predictability across distributed teams.',
       architecture:
@@ -44,7 +44,7 @@ const CASE_STUDIES = {
     },
     es: {
       title: 'Orquestación Internet B2B y diagnóstico automático',
-      client: 'Operador tier-1 brasileño · 2023-2026',
+      client: 'Operador tier-1 brasileño, 2023-2026',
       context:
         'Incorporación en un programa complejo de orquestación B2B en producción que exigía estabilización operativa, evolución funcional y coordinación entre equipos distribuidos.',
       architecture:
@@ -58,7 +58,7 @@ const CASE_STUDIES = {
   fiber: {
     en: {
       title: 'Fiber network change and impact calculation',
-      client: 'Tier-1 Swiss Telecom Operator · SAFe Delivery',
+      client: 'Tier-1 Swiss Telecom Operator, SAFe Delivery',
       context:
         'Fiber access interventions required accurate pre-execution visibility into downstream service and topology impacts before executing network changes.',
       architecture:
@@ -70,7 +70,7 @@ const CASE_STUDIES = {
     },
     es: {
       title: 'Gestión de cambios e impacto en red de fibra',
-      client: 'Operador tier-1 suizo · Entrega SAFe',
+      client: 'Operador tier-1 suizo, Entrega SAFe',
       context:
         'Las intervenciones en la red de acceso de fibra requerían calcular con precisión el impacto previo sobre servicios y topología antes de autorizar cambios en red.',
       architecture:
@@ -84,7 +84,7 @@ const CASE_STUDIES = {
   mobile: {
     en: {
       title: 'Mobile voice core service activation orchestration',
-      client: 'Tier-1 Portuguese Mobile Operator · Current Engagement',
+      client: 'Tier-1 Portuguese Mobile Operator, Current Engagement',
       context:
         'Mobile voice services across both consumer and enterprise segments required automated, consistent activation across core signaling and subscriber routing layers.',
       architecture:
@@ -96,7 +96,7 @@ const CASE_STUDIES = {
     },
     es: {
       title: 'Orquestación de activación en core de voz móvil',
-      client: 'Operador móvil tier-1 portugués · Proyecto actual',
+      client: 'Operador móvil tier-1 portugués, Proyecto actual',
       context:
         'Los servicios de telefonía móvil, tanto para clientes particulares como de empresa, requerían una activación automatizada y consistente sobre el núcleo de voz y enrutamiento de abonados.',
       architecture:
@@ -173,7 +173,8 @@ const I18N = {
     skip: 'Skip to main content',
     railRole: 'Principal Telco OSS Solution Architect',
     railThesis: 'Autonomous networks depend on deterministic engineering in production. AI reasons; validated controllers act.',
-    railLocation: 'HCLTech · Madrid, Spain · 11 Countries',
+    railCity: 'Madrid, Spain',
+    railReach: '11 Countries',
     navOverview: 'Overview',
     navWork: 'Production systems',
     navArchitecture: 'Autonomous architecture',
@@ -226,19 +227,19 @@ const I18N = {
     tabDeterministic: '3. Deterministic Control',
     tabNetwork: '4. Multi-Vendor Network',
     svgL1Title: 'Cognitive & Intent Layer (Reasoning)',
-    svgL1Sub: 'Goal correlation · Diagnostics · HITL boundaries',
+    svgL1Sub: 'Goal correlation, Diagnostics, HITL boundaries',
     svgL2Title: 'Standardized OSS Orchestration',
-    svgL2Sub: 'TMF641 / 645 / 653 · ETSI NFV MANO · Inventory',
+    svgL2Sub: 'TMF641 / 645 / 653, ETSI NFV MANO, Inventory',
     svgL3Title: 'Deterministic Execution Controllers',
-    svgL3Sub: 'Impact validation · Audit trail · Safe rollback',
+    svgL3Sub: 'Impact validation, Audit trail, Safe rollback',
     svgL4Title: 'Multi-Vendor Network Infrastructure',
-    svgL4Sub: 'FTTH/GPON OLTs · Mobile Voice Core · NFVI',
+    svgL4Sub: 'FTTH/GPON OLTs, Mobile Voice Core, NFVI',
     patentsTitle: 'Patented NFV resource allocation algorithms',
     patentsIntro: 'Co-inventor of two granted patent families born from carrier-grade NFV MANO work in HPE NFV Director, resolving virtual-to-physical datacenter placement limitations of fixed IT schedulers.',
-    patentRole: 'Co-inventor · Granted US Patent Family · Origin: HPE',
+    patentRole: 'Co-inventor, Granted US Patent Family (Origin: HPE)',
     patent1Desc: 'Matches virtual network function demands with physical resource pools using configurable affinity, anti-affinity, labeling, and disaster-recovery rules beyond static IT schedulers.',
-    patent1Meta: 'Co-inventors: Ignacio Aldama, Rubén Sevilla Girón, Javier García López · International filing PCT/EP2016/051266',
-    patent2Role: 'Co-inventor · Granted US & EP Patent Family · Origin: HPE',
+    patent1Meta: 'Co-inventors: Ignacio Aldama, Rubén Sevilla Girón, Javier García López. International filing PCT/EP2016/051266.',
+    patent2Role: 'Co-inventor, Granted US & EP Patent Family (Origin: HPE)',
     patent2Desc: 'Optimizes VNF placement across telco datacenters by computing an extinction factor derived from live datacenter state and VNF catalog constraints.',
     patent2Meta: 'Co-inventors: Mario Garrido Gálvez, Ignacio Aldama Pérez, José María Álvarez Fernández, David Severiano Herbada, Jorge Menéndez López, Javier García López, Rubén Sevilla Girón',
     trajectoryTitle: 'Twenty years across the evolution of Telco OSS',
@@ -257,31 +258,34 @@ const I18N = {
     t6Role: 'Senior & Technical Consultant, OSS',
     t6Desc: 'Functional analysis, solution design, and production delivery for telecom provisioning and fulfillment platforms.',
     eduLabel: 'Education',
-    eduValue: 'M.Sc. Computer Engineering (Ingeniería Superior en Informática), Universidad de León (2001-2006) · Exchange at University of Gothenburg, Sweden (2004-2005)',
+    eduValue: 'M.Sc. Computer Engineering (Ingeniería Superior en Informática), Universidad de León (2001-2006). Exchange at University of Gothenburg, Sweden (2004-2005).',
     langLabel: 'Languages',
-    langValue: 'Spanish (Native) · English (Full Professional Proficiency)',
+    langValue: 'Spanish (Native), English (Full Professional Proficiency)',
     quote1: 'Recognized for end-to-end NFV MANO architecture, cross-domain mastery bridging telecom networks and IT, and direct leadership of a multi-country engineering team during an 18-month carrier-grade collaboration.',
-    quote1Source: 'Section Manager · Swedish Telecom Equipment Vendor (2018)',
+    quote1Source: 'Section Manager, Swedish Telecom Equipment Vendor (2018)',
     quote2: 'Commended for solution architecture, joint design leadership, and collaborative delivery under SAFe across fiber network orchestration and impact analysis releases in production.',
-    quote2Source: 'Enterprise Architect & Product Owner · Tier-1 Swiss Telecom Operator (2022)',
+    quote2Source: 'Enterprise Architect & Product Owner, Tier-1 Swiss Telecom Operator (2022)',
     notesTitle: 'Architecture notes on autonomous networks',
     notesIntro: 'Technical perspectives published on LinkedIn examining where agentic AI fits inside production Telco OSS architectures.',
-    note1Meta: 'December 2026 · LinkedIn Note #002',
+    note1Meta: 'December 2026, LinkedIn Note #002',
     note1Title: 'Agentic AI and multi-vendor Tier-1 networks',
     note1Excerpt: 'Reflecting on the 50/50 TelecomTV debate split: autonomy in multi-vendor environments starts with normalized inventories, TM Forum Open APIs, and deterministic orchestration boundaries with safe rollback.',
-    note2Meta: 'December 2026 · LinkedIn Note #001',
+    note2Meta: 'December 2026, LinkedIn Note #001',
     note2Title: 'Why OSS/BSS audit trails matter before autonomy',
     note2Excerpt: 'Autonomous networks are not solely an AI challenge; they are an OSS/BSS architecture challenge requiring operational context, accessible capabilities, and accountable execution traces.',
-    readOnLinkedin: 'Read on LinkedIn ↗',
+    readOnLinkedin: 'Read on LinkedIn',
     contactTitle: 'Open for architectural conversations',
     contactCopy: 'If you lead Telco OSS engineering, network automation, or Autonomous Networks architecture, I welcome technical exchanges on deterministic orchestration, multi-vendor delivery, and Principal Architect initiatives.',
-    contactCta: 'Connect on LinkedIn ↗',
+    contactCta: 'Connect on LinkedIn',
     contactCv: 'Print / Save Executive CV',
     contactCmd: 'Open Command Palette (⌘K)',
-    footerNote: 'Static architecture · Zero external trackers · Strict client anonymization',
+    footerNote1: 'Static architecture',
+    footerNote2: 'Zero external trackers',
+    footerNote3: 'Strict client anonymization',
     cmdLabel: 'Command palette search',
-    cmdPlaceholder: 'Jump to section, inspect case study, switch theme...',
-    cmdHintNav: '↑↓ Navigate · Enter Select',
+    cmdPlaceholder: 'Jump to section, inspect case study, switch theme…',
+    cmdHintNav: '↑↓ Navigate',
+    cmdHintSelect: 'Enter Select',
     cmdHintClose: 'Esc Close',
     closeBtn: 'Close',
     cvModalTitle: 'Executive CV (ATS-Ready)',
@@ -297,7 +301,8 @@ const I18N = {
     skip: 'Saltar al contenido principal',
     railRole: 'Principal Telco OSS Solution Architect',
     railThesis: 'Las redes autónomas dependen de ingeniería determinista en producción. La IA razona; los controladores validados actúan.',
-    railLocation: 'HCLTech · Madrid, España · 11 Países',
+    railCity: 'Madrid, España',
+    railReach: '11 países',
     navOverview: 'Resumen',
     navWork: 'Casos en producción',
     navArchitecture: 'Arquitectura autónoma',
@@ -350,19 +355,19 @@ const I18N = {
     tabDeterministic: '3. Control Determinista',
     tabNetwork: '4. Red Multifabricante',
     svgL1Title: 'Capa cognitiva y de intención (Razonamiento)',
-    svgL1Sub: 'Correlación de objetivos · Diagnóstico · Límites HITL',
+    svgL1Sub: 'Correlación de objetivos, Diagnóstico, Límites HITL',
     svgL2Title: 'Orquestación OSS estandarizada',
-    svgL2Sub: 'TMF641 / 645 / 653 · ETSI NFV MANO · Inventario',
+    svgL2Sub: 'TMF641 / 645 / 653, ETSI NFV MANO, Inventario',
     svgL3Title: 'Controladores de ejecución determinista',
-    svgL3Sub: 'Validación de impacto · Trazabilidad · Rollback seguro',
+    svgL3Sub: 'Validación de impacto, Trazabilidad, Rollback seguro',
     svgL4Title: 'Infraestructura de red multifabricante',
-    svgL4Sub: 'OLTs FTTH/GPON · Core de voz móvil · NFVI',
+    svgL4Sub: 'OLTs FTTH/GPON, Core de voz móvil, NFVI',
     patentsTitle: 'Patentes en algoritmos de asignación de recursos NFV',
     patentsIntro: 'Coinventor de dos familias de patentes concedidas fruto del trabajo en arquitectura carrier-grade sobre HPE NFV Director, superando las limitaciones de planificadores IT estáticos.',
-    patentRole: 'Coinventor · Familia concedida en EE. UU. · Origen: HPE',
+    patentRole: 'Coinventor, Familia concedida en EE. UU. (Origen: HPE)',
     patent1Desc: 'Asigna recursos físicos a funciones virtuales combinando requisitos de aplicación, pools de recursos y reglas configurables de afinidad, antiafinidad, etiquetas y recuperación ante desastres.',
-    patent1Meta: 'Coinventores: Ignacio Aldama, Rubén Sevilla Girón, Javier García López · Solicitud PCT/EP2016/051266',
-    patent2Role: 'Coinventor · Familia concedida en EE. UU. y Europa · Origen: HPE',
+    patent1Meta: 'Coinventores: Ignacio Aldama, Rubén Sevilla Girón, Javier García López. Solicitud internacional PCT/EP2016/051266.',
+    patent2Role: 'Coinventor, Familia concedida en EE. UU. y Europa (Origen: HPE)',
     patent2Desc: 'Optimiza el emplazamiento de VNFs en centros de datos telco calculando un factor de extinción a partir del estado vivo del datacenter y restricciones de catálogo.',
     patent2Meta: 'Coinventores: Mario Garrido Gálvez, Ignacio Aldama Pérez, José María Álvarez Fernández, David Severiano Herbada, Jorge Menéndez López, Javier García López, Rubén Sevilla Girón',
     trajectoryTitle: 'Veinte años junto a la evolución del Telco OSS',
@@ -381,31 +386,34 @@ const I18N = {
     t6Role: 'Senior & Technical Consultant, OSS',
     t6Desc: 'Análisis funcional, diseño de soluciones e implantación en producción de plataformas de provisión y fulfillment telco.',
     eduLabel: 'Formación académica',
-    eduValue: 'Ingeniería Superior en Informática, Universidad de León (2001-2006) · Estancia internacional en University of Gothenburg, Suecia (2004-2005)',
+    eduValue: 'Ingeniería Superior en Informática, Universidad de León (2001-2006). Estancia internacional en University of Gothenburg, Suecia (2004-2005).',
     langLabel: 'Idiomas',
-    langValue: 'Español (Nativo) · Inglés (Competencia profesional completa)',
+    langValue: 'Español (Nativo), Inglés (Competencia profesional completa)',
     quote1: 'Reconocido por la arquitectura integral en NFV MANO, el dominio conjunto de red e IT y el liderazgo directo de un equipo multipaís durante año y medio de colaboración.',
-    quote1Source: 'Section Manager · Fabricante sueco de equipos de telecomunicaciones (2018)',
+    quote1Source: 'Section Manager, Fabricante sueco de equipos de telecomunicaciones (2018)',
     quote2: 'Destacado por su arquitectura de solución, liderazgo conjunto de diseño y entrega colaborativa bajo SAFe en despliegues en producción de orquestación de fibra.',
-    quote2Source: 'Enterprise Architect y Product Owner · Operador tier-1 suizo (2022)',
+    quote2Source: 'Enterprise Architect y Product Owner, Operador tier-1 suizo (2022)',
     notesTitle: 'Notas de arquitectura sobre redes autónomas',
     notesIntro: 'Análisis técnicos publicados en LinkedIn sobre el encaje real de la IA agéntica en arquitecturas Telco OSS en producción.',
-    note1Meta: 'Diciembre 2026 · Nota en LinkedIn #002',
+    note1Meta: 'Diciembre 2026, Nota en LinkedIn #002',
     note1Title: 'IA agéntica y redes multifabricante Tier-1',
     note1Excerpt: 'Reflexión tras el empate 50/50 en The Great Telco Debate: la autonomía multifabricante exige inventarios normalizados, TM Forum Open APIs y capas deterministas con rollback seguro.',
-    note2Meta: 'Diciembre 2026 · Nota en LinkedIn #001',
+    note2Meta: 'Diciembre 2026, Nota en LinkedIn #001',
     note2Title: 'Por qué la trazabilidad OSS/BSS precede a la autonomía',
     note2Excerpt: 'Las redes autónomas no son solo un reto de IA; son un reto de arquitectura OSS/BSS que requiere contexto operativo fiable y trazas auditables de ejecución.',
-    readOnLinkedin: 'Leer en LinkedIn ↗',
+    readOnLinkedin: 'Leer en LinkedIn',
     contactTitle: 'Abierto a conversaciones de arquitectura',
     contactCopy: 'Si lideras ingeniería Telco OSS, automatización de red o arquitectura de redes autónomas, estaré encantado de intercambiar criterio técnico sobre orquestación determinista y entrega sin escalados.',
-    contactCta: 'Conectar en LinkedIn ↗',
+    contactCta: 'Conectar en LinkedIn',
     contactCv: 'Imprimir / Guardar CV Ejecutivo',
     contactCmd: 'Abrir paleta de comandos (⌘K)',
-    footerNote: 'Arquitectura estática · Sin rastreadores externos · Anonimización estricta de clientes',
+    footerNote1: 'Arquitectura estática',
+    footerNote2: 'Sin rastreadores externos',
+    footerNote3: 'Anonimización estricta de clientes',
     cmdLabel: 'Buscar en la paleta de comandos',
-    cmdPlaceholder: 'Ir a sección, abrir caso de estudio, cambiar tema...',
-    cmdHintNav: '↑↓ Navegar · Enter Seleccionar',
+    cmdPlaceholder: 'Ir a sección, abrir caso de estudio, cambiar tema…',
+    cmdHintNav: '↑↓ Navegar',
+    cmdHintSelect: 'Enter Seleccionar',
     cmdHintClose: 'Esc Cerrar',
     closeBtn: 'Cerrar',
     cvModalTitle: 'CV Ejecutivo (Compatible ATS)',
@@ -422,8 +430,8 @@ const I18N = {
 const CV_CONTENT = {
   en: `
     <div>
-      <p style="margin:0;font-weight:700;font-size:1.125rem;color:var(--text);">JAVIER GARCÍA LÓPEZ</p>
-      <p style="margin:4px 0 0;">Principal Telco OSS Solution Architect | Service & Network Orchestration · Autonomous Networks<br>Madrid / Illescas, Spain (International Delivery) · javier.garcia.lopez@gmail.com · linkedin.com/in/javier-garcia-lopez-58862624</p>
+      <p class="cv-header-name">JAVIER GARCÍA LÓPEZ</p>
+      <p class="cv-header-sub">Principal Telco OSS Solution Architect | Service &amp; Network Orchestration, Autonomous Networks<br>Madrid / Illescas, Spain (International Delivery) | javier.garcia.lopez@gmail.com | linkedin.com/in/javier-garcia-lopez-58862624</p>
     </div>
     <div>
       <h3>EXECUTIVE SUMMARY</h3>
@@ -455,8 +463,8 @@ const CV_CONTENT = {
   `,
   es: `
     <div>
-      <p style="margin:0;font-weight:700;font-size:1.125rem;color:var(--text);">JAVIER GARCÍA LÓPEZ</p>
-      <p style="margin:4px 0 0;">Principal Telco OSS Solution Architect | Orquestación de Servicios y Red · Autonomous Networks<br>Madrid / Illescas, España (Entrega Internacional) · javier.garcia.lopez@gmail.com · linkedin.com/in/javier-garcia-lopez-58862624</p>
+      <p class="cv-header-name">JAVIER GARCÍA LÓPEZ</p>
+      <p class="cv-header-sub">Principal Telco OSS Solution Architect | Orquestación de Servicios y Red, Autonomous Networks<br>Madrid / Illescas, España (Entrega Internacional) | javier.garcia.lopez@gmail.com | linkedin.com/in/javier-garcia-lopez-58862624</p>
     </div>
     <div>
       <h3>RESUMEN EJECUTIVO</h3>
@@ -514,6 +522,7 @@ function applyTheme(theme, persist = true) {
   const root = document.documentElement;
   root.classList.remove('dark', 'light');
   root.classList.add(currentTheme);
+  root.setAttribute('data-theme', currentTheme);
   const metaTheme = $('meta[name="theme-color"]');
   if (metaTheme) {
     metaTheme.setAttribute('content', currentTheme === 'dark' ? '#121315' : '#FAF9FB');
@@ -688,7 +697,7 @@ function openCaseModal(caseId) {
   const labels = I18N[currentLang].caseLabels;
   $('#case-modal-title').textContent = item.title;
   $('#case-modal-body').innerHTML = `
-    <p style="margin:0 0 18px;font-family:var(--font-mono);font-size:var(--text-sm);color:var(--text-subtle);">${item.client}</p>
+    <p class="case-modal-client">${item.client}</p>
     <div class="case-detail-grid">
       <div class="case-detail-block">
         <h3>${labels.context}</h3>
@@ -771,7 +780,7 @@ function renderCommandList(query = '') {
 
   cmdSelectedIndex = 0;
   if (!filteredCommands.length) {
-    listEl.innerHTML = `<li style="padding:14px;color:var(--text-subtle);font-size:var(--text-sm);">${currentLang === 'es' ? 'Sin resultados coincidentes.' : 'No matching commands.'}</li>`;
+    listEl.innerHTML = `<li class="cmd-empty">${currentLang === 'es' ? 'Sin resultados coincidentes.' : 'No matching commands.'}</li>`;
     return;
   }
 
