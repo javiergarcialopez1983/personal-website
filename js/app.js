@@ -245,6 +245,11 @@ const I18N = {
     trajectoryTitle: 'Twenty years across the evolution of Telco OSS',
     trajectoryIntro: 'Continuous tenure since September 2006 from OSS fulfillment consulting and project management through ETSI NFV MANO, multi-domain orchestration, and deterministic closed-loop automation.',
     t1Period: '08/2026 to present',
+    t2Period: '05/2018 to 08/2026',
+    t3Period: '05/2015 to 05/2018',
+    t4Period: '04/2014 to 05/2015',
+    t5Period: '01/2012 to 04/2014',
+    t6Period: '09/2006 to 12/2011',
     t1Role: 'Group Technical Specialist (Principal Solution Architect)',
     t1Desc: 'End-to-end delivery architecture on HCLTech Service Orchestrator and Order Orchestrator, mobile core voice activation, strategic presales estimations, technical training, and AI-assisted engineering workflows (GitHub Copilot, skills, MCP).',
     t2Role: 'Telco Orchestration Solution Architect',
@@ -373,6 +378,11 @@ const I18N = {
     trajectoryTitle: 'Veinte años junto a la evolución del Telco OSS',
     trajectoryIntro: 'Trayectoria ininterrumpida desde septiembre de 2006, evolucionando desde consultoría OSS y gestión de proyectos hasta ETSI NFV MANO, orquestación multidominio y automatización determinista.',
     t1Period: '08/2026 hasta hoy',
+    t2Period: '05/2018 a 08/2026',
+    t3Period: '05/2015 a 05/2018',
+    t4Period: '04/2014 a 05/2015',
+    t5Period: '01/2012 a 04/2014',
+    t6Period: '09/2006 a 12/2011',
     t1Role: 'Group Technical Specialist (Principal Solution Architect)',
     t1Desc: 'Arquitectura de extremo a extremo sobre HCLTech Service Orchestrator y Order Orchestrator, activación de core de voz móvil, estimaciones estratégicas de preventa, formación e ingeniería asistida por IA (GitHub Copilot, skills, MCP).',
     t2Role: 'Telco Orchestration Solution Architect',
@@ -498,7 +508,7 @@ const CV_CONTENT = {
 
 // State
 let currentLang = document.documentElement.getAttribute('lang') === 'es' ? 'es' : 'en';
-let currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+let currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 let currentLayer = 'cognitive';
 let activeModal = null;
 let lastFocusedEl = null;
@@ -525,7 +535,7 @@ function applyTheme(theme, persist = true) {
   root.setAttribute('data-theme', currentTheme);
   const metaTheme = $('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', currentTheme === 'dark' ? '#121315' : '#FAF9FB');
+    metaTheme.setAttribute('content', currentTheme === 'dark' ? '#12151C' : '#F4F6F7');
   }
   $$('[data-theme-toggle]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(currentTheme === 'light'));
@@ -920,8 +930,26 @@ function init() {
     }
   });
 
-  // Scroll-Spy for Desktop Sticky Rail (tracks highest visible section near top)
-  const navLinks = $$('.rail-link');
+  // Mobile navigation drawer toggle
+  const menuBtn = $('#mobile-menu-toggle');
+  const drawer = $('#mobile-drawer');
+  const closeDrawer = () => {
+    if (!drawer || !menuBtn) return;
+    drawer.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+  };
+  menuBtn?.addEventListener('click', () => {
+    if (!drawer) return;
+    const isOpen = !drawer.hidden;
+    drawer.hidden = isOpen;
+    menuBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+  $$('.mobile-drawer .nav-link, .mobile-drawer .mobile-drawer-cmd').forEach((item) => {
+    item.addEventListener('click', closeDrawer);
+  });
+
+  // Scroll-Spy for Editorial Top Navigation (tracks highest visible section near top)
+  const navLinks = $$('.top-nav .nav-link, .mobile-drawer .nav-link');
   const sections = $$('.section-block');
   if (sections.length) {
     const updateActiveNav = () => {
